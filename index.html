@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saad Qureshi — 3D & AR Fashion Designer</title>
+  <meta name="description" content="Saad Qureshi is a 3D & AR Fashion Designer working with CLO3D, Snap Lens, and Unreal Engine to bridge physical and digital fashion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --surface: #EFEDE8;
+      --surface2: #E8E5DF;
+      --text: #1A1916;
+      --text-muted: #6B6860;
+      --text-faint: #A09E99;
+      --accent: #C8A96E;
+      --accent-dark: #9E7D44;
+      --border: rgba(26,25,22,0.1);
+      --border-strong: rgba(26,25,22,0.18);
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,245,240,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--text);
+      color: var(--bg) !important;
+      padding: 8px 18px;
+      border-radius: 99px;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 0 80px;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: rgba(200,169,110,0.12);
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-dark {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .btn-dark:hover { opacity: 0.82; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 0.5px solid var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface); }
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      padding: 72px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .section-link {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+    .section-link:hover { color: var(--text); }
+
+    /* ── FILTER PILLS ── */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filter {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 99px;
+      border: 0.5px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .filter:hover { background: var(--surface); color: var(--text); }
+    .filter.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* ── WORK GRID ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .work-thumb {
+      aspect-ratio: 16/10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .work-thumb.purple { background: #EEEDFE; }
+    .work-thumb.teal   { background: #E1F5EE; }
+    .work-thumb.coral  { background: #FAECE7; }
+    .work-thumb.blue   { background: #E6F1FB; }
+    .work-thumb svg { width: 52px; height: 52px; opacity: 0.55; }
+    .work-body { padding: 18px 20px; }
+    .work-cat {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 6px;
+    }
+    .work-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+    .work-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .skill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .skill-icon svg { width: 18px; height: 18px; color: var(--text-muted); }
+    .skill-name { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .skill-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .about-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .about-bio { font-size: 14px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px; }
+    .social-links { display: flex; flex-direction: column; gap: 10px; }
+    .social-link {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+    .social-link:hover { color: var(--text); }
+    .social-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 96px 0 80px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+    .cta-section p { font-size: 15px; color: var(--text-muted); margin-bottom: 36px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: var(--text-faint); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: var(--text-faint); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 64px 0 52px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .footer-inner { padding: 0 20px; }
+    }
+
+    /* ── FADE IN ON LOAD ── */
+    .hero, .section, .cta-section {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.55s ease forwards;
+    }
+    .section:nth-of-type(2) { animation-delay: 0.1s; }
+    .section:nth-of-type(3) { animation-delay: 0.18s; }
+    .section:nth-of-type(4) { animation-delay: 0.24s; }
+    .cta-section { animation-delay: 0.28s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Saad Qureshi</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Let's talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">3D &amp; AR Fashion Designer</div>
+      <h1>Where fabric becomes pixels<br><em>and fashion becomes emotion</em></h1>
+      <p class="hero-sub">I design digital garments and AR experiences using CLO3D, Unreal Engine, and Snap Lens — bridging the physical runway and the virtual world.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-dark">View my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">CLO3D</span>
+        <span class="tag">Augmented Reality</span>
+        <span class="tag">Unreal Engine</span>
+        <span class="tag">Snap Lens Studio</span>
+        <span class="tag">Digital Fashion</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Selected work</span>
+        <a href="https://www.behance.net" target="_blank" class="section-link">View on Behance →</a>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" onclick="filterWork(this,'all')">All</button>
+        <button class="filter" onclick="filterWork(this,'denim')">Denim</button>
+        <button class="filter" onclick="filterWork(this,'non-denim')">Non-denim</button>
+        <button class="filter" onclick="filterWork(this,'ar')">AR &amp; digital</button>
+      </div>
+
+      <div class="work-grid" id="work-grid">
+
+        <div class="work-card" data-cat="ar">
+          <div class="work-thumb purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <p class="work-cat">AR · Digital fashion</p>
+            <p class="work-title">Olive Fit — AR Try-On</p>
+            <p class="work-desc">Virtual trouser try-on via Snap Lens with a CLO3D garment base. Interactive and wearable.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="ar">
+          <div class="work-thumb teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              <line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <p class="work-cat">AR · Wardrobe</p>
+            <p class="work-title">AR Digital Wardrobe</p>
+            <p class="work-desc">An interactive AR closet experience built for immersive, real-time styling sessions.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="denim">
+          <div class="work-thumb coral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <p class="work-cat">Denim · CLO3D</p>
+            <p class="work-title">Relentless Weave</p>
+            <p class="work-desc">Denim collection designed entirely in CLO3D for a digital-first presentation format.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="ar">
+          <div class="work-thumb blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <p class="work-cat">Unreal Engine · Cinematic</p>
+            <p class="work-title">Virtual Runway</p>
+            <p class="work-desc">Cinematic fashion film rendered in Unreal Engine 5 with real-time lighting and motion.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Tools &amp; skills</span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l9 4.9V17L12 22 3 17V7z"/><polyline points="3 7 12 12 21 7"/><line x1="12" y1="12" x2="12" y2="22"/>
+            </svg>
+          </div>
+          <p class="skill-name">CLO3D</p>
+          <p class="skill-desc">3D garment simulation, pattern design, and digital fabric sampling.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+              <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+              <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+            </svg>
+          </div>
+          <p class="skill-name">AR / Snap Lens</p>
+          <p class="skill-desc">Interactive try-on filters and augmented reality fashion experiences.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+            </svg>
+          </div>
+          <p class="skill-name">Unreal Engine</p>
+          <p class="skill-desc">Cinematic fashion renders and real-time virtual runway environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About</span>
+      </div>
+      <div class="about-grid">
+        <div>
+          <div class="avatar">SQ</div>
+          <p class="about-name">Saad Qureshi</p>
+          <p class="about-bio">I'm a 3D Fashion Designer exploring how technology transforms the way fashion is created, experienced, and remembered. My work blends digital craftsmanship with storytelling — bringing garments to life through CLO3D, AR, and Unreal Engine cinematics.<br><br>I see digital fashion as a language that speaks about sustainability, innovation, and the future of identity.</p>
+          <div class="social-links">
+            <a href="http://www.linkedin.com/in/saadquresheee" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+              LinkedIn — saadquresheee
+            </a>
+            <a href="https://www.instagram.com/saadquresheee/" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              Instagram — @saadquresheee
+            </a>
+            <a href="https://wa.me/923017760606" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              WhatsApp — Direct message
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <p class="stat-num">8+</p>
+              <p class="stat-label">Projects completed</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-num">3</p>
+              <p class="stat-label">AR experiences built</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-num">CLO3D</p>
+              <p class="stat-label">Primary design tool</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-num">∞</p>
+              <p class="stat-label">Ideas in progress</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <h2>Ready to work together?</h2>
+      <p>Whether you're a brand, studio, or creative collaborator — let's build something new.</p>
+      <div class="cta-row">
+        <a href="https://wa.me/923017760606" target="_blank" class="btn btn-dark">Get in touch</a>
+        <a href="http://www.linkedin.com/in/saadquresheee" target="_blank" class="btn btn-outline">View LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2025 Saad Qureshi. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="http://www.linkedin.com/in/saadquresheee" target="_blank">LinkedIn</a>
+        <a href="https://www.instagram.com/saadquresheee/" target="_blank">Instagram</a>
+        <a href="https://wa.me/923017760606" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterWork(btn, cat) {
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
